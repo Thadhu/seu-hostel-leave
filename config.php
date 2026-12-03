@@ -11,6 +11,12 @@ const DB_PASS = '';
 const HOSTEL_BLOCKS = ['Block A (Boys)', 'Block B (Boys)', 'Block C (Girls)', 'Block D (Girls)'];
 const FACULTIES     = ['Applied Sciences', 'Arts and Culture', 'Engineering', 'Islamic Studies and Arabic Language', 'Management and Commerce', 'Technology'];
 const LEAVE_TYPES   = ['Home visit', 'Medical', 'Family emergency', 'Academic or field trip', 'Other'];
+const SPECIAL_MOVEMENT_TYPES = [
+    'early_departure' => 'Early departure (before 6:00 a.m.)',
+    'early_arrival' => 'Early arrival (before 6:00 a.m.)',
+    'late_departure' => 'Late departure (after 7:00 p.m.)',
+    'late_arrival' => 'Late arrival (after 7:00 p.m.)',
+];
 const MAX_LEAVE_DAYS = 30;
 // Letters, digits, / and - only, 5 to 30 characters (e.g. SEU/IS/21/ICT/045). Tighten this to your real ID format.
 const STUDENT_ID_PATTERN = '/^[A-Z0-9\/\-]{5,30}$/';

@@ -35,8 +35,10 @@ function page_header(string $title, string $active = '', string $bodyClass = '',
     <?php if ($user && $user['role'] === 'student'): ?>
       <a href="<?= url('student/my_leaves.php') ?>" class="<?= $active === 'leaves' ? 'on' : '' ?>">My leaves</a>
       <a href="<?= url('student/apply.php') ?>" class="<?= $active === 'apply' ? 'on' : '' ?>">Apply for leave</a>
+      <a href="<?= url('student/special_hours.php') ?>" class="<?= $active === 'special-hours' ? 'on' : '' ?>">Special hours</a>
     <?php elseif ($user): ?>
       <a href="<?= url('warden/index.php') ?>" class="<?= $active === 'requests' ? 'on' : '' ?>">Leave requests</a>
+      <a href="<?= url('warden/special_hours.php') ?>" class="<?= $active === 'special-hours' ? 'on' : '' ?>">Special hours</a>
       <a href="<?= url('warden/students.php') ?>" class="<?= $active === 'students' ? 'on' : '' ?>">Students</a>
     <?php endif; ?>
   </nav>

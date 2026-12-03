@@ -56,11 +56,14 @@
       b.addEventListener('click', function () {
         var approve = b.dataset.decide === 'approve';
         q('dId').value = b.dataset.id; q('dDecision').value = b.dataset.decide;
-        q('dTitle').textContent = (approve ? 'Approve leave for ' : 'Reject leave for ') + b.dataset.name;
-        q('dSub').textContent = approve ? 'The student will see the pass as approved right away.' : 'Tell the student why, so they can fix it and apply again.';
+        var requestType = dlg.querySelector('form').dataset.requestLabel || 'leave';
+        q('dTitle').textContent = (approve ? 'Approve ' : 'Reject ') + requestType + ' for ' + b.dataset.name;
+        q('dSub').textContent = approve
+          ? (requestType === 'leave' ? 'The student will see the pass as approved right away.' : 'The student will see this approval under Special hours.')
+          : 'Tell the student why, so they can fix it and apply again.';
         q('dLabel').textContent = approve ? 'Note to student (optional)' : 'Reason for rejecting (required)';
         q('dRemark').required = !approve; q('dRemark').value = '';
-        var s = q('dSubmit'); s.textContent = approve ? 'Approve leave' : 'Reject leave';
+        var s = q('dSubmit'); s.textContent = (approve ? 'Approve ' : 'Reject ') + requestType;
         s.className = 'btn ' + (approve ? 'btn-ok' : 'btn-bad');
         dlg.showModal(); q('dRemark').focus();
       });
