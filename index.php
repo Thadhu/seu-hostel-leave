@@ -8,7 +8,7 @@ page_header('Welcome', '', 'landing', false);
   <div class="hero-in">
     <div class="hero-copy">
       <h1>Going home? Get your leave approved before you pack.</h1>
-      <p>Apply from your phone, the hostel warden reviews it, and your gate pass is ready the moment it is approved.</p>
+      <p>Apply from your phone for leave or request approval for an early arrival or departure before 6 a.m. or a late one after 7 p.m.</p>
       <div class="hero-cta">
         <a class="btn btn-sun" href="<?= url('signup.php') ?>">Create student account</a>
         <a class="btn btn-line" href="<?= url('login.php') ?>">I already have an account</a>
@@ -37,7 +37,7 @@ page_header('Welcome', '', 'landing', false);
   <h2>How it works</h2>
   <ol class="step-list">
     <li><b>1</b><div><h3>Sign up with your student ID</h3><p>Use your university ID number. The warden checks it once, then you are verified.</p></div></li>
-    <li><b>2</b><div><h3>Apply for leave</h3><p>Pick your dates, say where you are going and why, and share a phone number you will answer.</p></div></li>
+    <li><b>2</b><div><h3>Send your request</h3><p>Apply for leave, or request warden approval for a special-hours arrival or departure. Include the time and reason.</p></div></li>
     <li><b>3</b><div><h3>Show your approved pass</h3><p>Track the status under My leaves. Print or show the pass at the hostel gate.</p></div></li>
   </ol>
   <div class="note-card">
@@ -45,6 +45,7 @@ page_header('Welcome', '', 'landing', false);
     <ul>
       <li>One request can cover up to <?= MAX_LEAVE_DAYS ?> days.</li>
       <li>You cannot request dates that overlap a pending or approved leave.</li>
+      <li>Special-hours movement requests must be made before 6:00 a.m. or after 7:00 p.m. and approved by the warden.</li>
       <li>You can cancel a request while it is still pending.</li>
     </ul>
   </div>

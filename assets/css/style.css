@@ -111,6 +111,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lagoon);
 .s-wait{border-left-color:var(--sun)}.s-id{border-left-color:var(--bad)}
 .empty{text-align:center;background:var(--paper);border:2px dashed var(--line);border-radius:var(--radius);padding:44px 20px}
 .empty p{color:var(--ink-2);margin:0}
+.section-head{margin:28px 0 14px}.section-head h2{font-size:1.45rem}
+.movement-form{margin-bottom:26px}
+.movement-card{display:flex;justify-content:space-between;gap:20px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
+.movement-approved{border-left-color:var(--ok)}.movement-rejected{border-left-color:var(--bad)}.movement-cancelled{border-left-color:#9AA9B0}
+.movement-content{flex:1;min-width:0}.movement-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.movement-title h3{margin:0}.movement-date{font-family:var(--head);font-size:1.05rem;font-weight:700;margin:8px 0 2px}
+.movement-actions{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px}
+.movement-actions form{margin:0}.movement-actions small{white-space:nowrap}
+.movement-req{grid-template-columns:260px 1fr auto}
 
 /* Gate pass */
 .pass{position:relative;display:grid;grid-template-columns:1fr 190px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
@@ -175,12 +184,13 @@ dialog h3{font-size:1.3rem}
 /* Responsive */
 @media (max-width:860px){
   .hero-in{grid-template-columns:1fr}.step-list,.stats{grid-template-columns:1fr}
-  .req{grid-template-columns:1fr}.req-actions{flex-direction:row;text-align:left}
+  .req{grid-template-columns:1fr}.req-actions{flex-direction:row;text-align:left}.movement-req{grid-template-columns:1fr}
   .sun{width:300px;height:300px;right:-60px}
 }
 @media (max-width:640px){
   .nav{order:3;width:100%;flex:none}.who{margin-left:auto}.chip{display:none}
   .grid-2{grid-template-columns:1fr}.span-2{grid-column:auto}
+  .movement-card{flex-direction:column}.movement-actions{align-items:flex-start}
   .pass{grid-template-columns:1fr}.pass::before,.pass::after{display:none}
   .pass-stub{border-left:0;border-top:2px dashed var(--line);flex-direction:row;flex-wrap:wrap}
   .pass-days{margin-left:0}.search input{width:100%}.search{width:100%}

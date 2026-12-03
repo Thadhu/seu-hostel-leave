@@ -11,13 +11,16 @@ Each leave is shown as a **gate pass** with a status stamp (Pending, Approved, R
 **Students**
 - Sign up and log in with their **university student ID number**, which the warden verifies before the first leave
 - Apply for leave: leave type, From date, To date, destination, phone number during leave and reason
+- Request approval for early arrival or departure before 6:00 a.m. and late arrival or departure after 7:00 p.m.
 - My leaves page with All / Pending / Approved / Rejected tabs and counts
+- Track decisions and cancel pending special-hours requests
 - Cancel a request while it is still pending
 - Print an approved gate pass
 
 **Warden**
 - Dashboard with requests waiting, students away today and student IDs to verify
 - Request list with search by student ID, name or room
+- Separate queue to approve or reject special-hours requests with a note
 - Approve or reject each request with a note (a reason is required when rejecting)
 - Students page to verify or remove verification of student IDs
 
@@ -45,7 +48,7 @@ Each leave is shown as a **gate pass** with a status stamp (Pending, Approved, R
    - XAMPP: `C:\xampp\htdocs\seu-hostel-leave`
    - WAMP / Laragon: the `www` folder
 2. Start **Apache** and **MySQL**.
-3. Open phpMyAdmin, choose **Import**, and import `database.sql`. This creates the `seu_hostel` database, both tables and the warden account.
+3. Open phpMyAdmin, choose **Import**, and import `database.sql`. This creates the `seu_hostel` database, tables and the warden account. To add the special-hours table to an existing installation, import the updated `database.sql` again.
 4. Check the database settings at the top of `config.php`. The XAMPP defaults already work:
    ```php
    const DB_HOST = 'localhost';
@@ -76,6 +79,7 @@ UPDATE users SET password_hash = 'PASTE_HASH_HERE' WHERE student_id = 'WARDEN';
 3. The student applies for leave. The request is **Pending**.
 4. The warden opens **Leave requests** and approves or rejects it with a note.
 5. The student sees the result under **My leaves** and can print an approved gate pass.
+6. For movement before 6:00 a.m. or after 7:00 p.m., the student submits a dated special-hours request; the warden reviews it from **Special hours**.
 
 ## Customise
 
@@ -86,6 +90,7 @@ Edit the constants in `config.php`:
 | `HOSTEL_BLOCKS` | Blocks shown on the signup form |
 | `FACULTIES` | Faculties shown on the signup form |
 | `LEAVE_TYPES` | Options in the leave form |
+| `SPECIAL_MOVEMENT_TYPES` | Early/late hostel arrival and departure request options |
 | `MAX_LEAVE_DAYS` | Longest leave one request can cover |
 | `STUDENT_ID_PATTERN` | Allowed student ID format (regex). Tighten it to match your real ID numbers |
 
@@ -106,10 +111,13 @@ seu-hostel-leave/
 ├── student/
 │   ├── my_leaves.php    Pending / Approved / Rejected list
 │   ├── apply.php        Leave application form
-│   └── cancel.php       Cancel a pending request
+│   ├── cancel.php       Cancel a pending leave request
+│   └── special_hours.php Early/late movement requests
 ├── warden/
 │   ├── index.php        Requests list with Approve / Reject
 │   ├── action.php       Saves the warden's decision
+│   ├── special_hours.php Special-hours approval queue
+│   ├── movement_action.php Saves a special-hours decision
 │   └── students.php     Verify student IDs
 └── assets/
     ├── css/style.css

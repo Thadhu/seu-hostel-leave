@@ -43,6 +43,24 @@ CREATE TABLE IF NOT EXISTS leaves (
   CONSTRAINT fk_leave_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS movement_requests (
+  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id        INT UNSIGNED NOT NULL,
+  movement_type  ENUM('early_departure','early_arrival','late_departure','late_arrival') NOT NULL,
+  movement_at    DATETIME     NOT NULL,
+  destination    VARCHAR(150) NOT NULL,
+  reason         TEXT         NOT NULL,
+  status         ENUM('pending','approved','rejected','cancelled') NOT NULL DEFAULT 'pending',
+  warden_remark  VARCHAR(255) NULL,
+  decided_by     INT UNSIGNED NULL,
+  decided_at     DATETIME     NULL,
+  created_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_movement_user (user_id),
+  INDEX idx_movement_status (status),
+  INDEX idx_movement_at (movement_at),
+  CONSTRAINT fk_movement_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- Default warden account  ->  ID: WARDEN   Password: password
 -- CHANGE THIS PASSWORD after the first login (see README).
 INSERT IGNORE INTO users (role, student_id, full_name, email, phone, password_hash, is_verified)
